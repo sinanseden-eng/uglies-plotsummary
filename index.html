@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uglies: Comprehension Check</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* A fresh, natural green-ish background */
+            color: #1f2937; /* Dark gray text */
+            line-height: 1.6;
+            background-image: linear-gradient(135deg, #f0fdf4 0%, #d1fae5 100%);
+            background-attachment: fixed;
+            background-position: center;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            color: #065f46; /* A deep, forest green */
+            margin-bottom: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .navigation-buttons button {
+            padding: 0.8rem 2rem;
+            border-radius: 9999px; /* Pill-shaped buttons */
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid #a7f3d0;
+            background-color: #f0fdf4;
+            color: #065f46;
+            transition: all 0.3s ease;
+        }
+        .navigation-buttons button.active {
+            background-color: #065f46;
+            color: #ffffff;
+            border-color: #065f46;
+            box-shadow: 0 4px 10px rgba(6,95,70,0.3);
+        }
+        .navigation-buttons button:hover:not(.active) {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .activity-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .activity-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: #374151;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.75rem;
+        }
+        .drag-drop-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .draggable-list, .droppable-list {
+            padding: 1.5rem;
+            background-color: #f9fafb;
+            border: 2px dashed #a7f3d0;
+            border-radius: 1rem;
+            min-height: 450px;
+            transition: all 0.3s ease;
+        }
+        .draggable-list {
+            border-style: solid;
+            background-color: #d1fae5;
+        }
+        .droppable-list.drag-over {
+            background-color: #d1fae5;
+            border-color: #34d399;
+        }
+        .draggable-item {
+            cursor: grab;
+            padding: 1.25rem;
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: #374151;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease-in-out;
+            position: relative;
+        }
+        .draggable-item:active {
+            cursor: grabbing;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transform: scale(1.02);
+            z-index: 10;
+        }
+        .draggable-item.dragging {
+            opacity: 0.5;
+            transform: rotate(2deg);
+        }
+        .draggable-item.correct {
+            background-color: #d1fae5;
+            border-color: #34d399;
+        }
+        .draggable-item.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+        .list-header {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #065f46;
+            font-size: 1.25rem;
+        }
+        .order-number {
+            font-weight: bold;
+            color: #065f46;
+            margin-right: 0.75rem;
+        }
+        .button-group {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        .button-group button {
+            padding: 0.8rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        #checkOrderBtn-1, #checkOrderBtn-2, #checkOrderBtn-3, #checkDetailsBtn-1, #checkDetailsBtn-2, #checkDetailsBtn-3 {
+            background-color: #3b82f6;
+            color: white;
+            box-shadow: 0 4px 8px rgba(59,130,246,0.3);
+        }
+        #checkOrderBtn-1:hover, #checkOrderBtn-2:hover, #checkOrderBtn-3:hover, #checkDetailsBtn-1:hover, #checkDetailsBtn-2:hover, #checkDetailsBtn-3:hover {
+            background-color: #2563eb;
+        }
+        #summaryBtn-1, #summaryBtn-2, #summaryBtn-3 {
+            background-color: #10b981;
+            color: white;
+            box-shadow: 0 4px 8px rgba(16,185,129,0.3);
+        }
+        #summaryBtn-1:hover, #summaryBtn-2:hover, #summaryBtn-3:hover {
+            background-color: #059669;
+        }
+        #resetBtn-1, #resetBtn-2, #resetBtn-3 {
+            background-color: #fca5a5;
+            color: white;
+            box-shadow: 0 4px 8px rgba(252,165,165,0.3);
+        }
+        #resetBtn-1:hover, #resetBtn-2:hover, #resetBtn-3:hover {
+            background-color: #ef4444;
+        }
+        #feedbackOrder-1, #feedbackOrder-2, #feedbackOrder-3, #feedbackDetails-1, #feedbackDetails-2, #feedbackDetails-3, #feedbackSummary-1, #feedbackSummary-2, #feedbackSummary-3 {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 500;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        #feedbackOrder-1.correct, #feedbackOrder-2.correct, #feedbackOrder-3.correct, #feedbackDetails-1.correct, #feedbackDetails-2.correct, #feedbackDetails-3.correct {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        #feedbackOrder-1.incorrect, #feedbackOrder-2.incorrect, #feedbackOrder-3.incorrect, #feedbackDetails-1.incorrect, #feedbackDetails-2.incorrect, #feedbackDetails-3.incorrect {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+        #feedbackSummary-1, #feedbackSummary-2, #feedbackSummary-3 {
+            background-color: #e0f2fe;
+            color: #1e40af;
+        }
+        .details-activity-container {
+            margin-top: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .details-list-box {
+            padding: 1.5rem;
+            background-color: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 1rem;
+            min-height: 350px;
+        }
+        .details-list-box.drag-over {
+            background-color: #dbeafe;
+        }
+        .details-item {
+            cursor: grab;
+            padding: 1rem;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: #4b5563;
+        }
+        .details-list-box .details-item.correct {
+            background-color: #d1fae5;
+            border-color: #34d399;
+        }
+        .details-list-box .details-item.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+        .summary-box {
+            margin-top: 3rem;
+        }
+        .summary-box textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        .summary-box textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        .grid-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .grid-header h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #3b82f6;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Uglies: Comprehension Check</h1>
+
+        <div class="navigation-buttons">
+            <button id="part1-btn" class="active">Part 1</button>
+            <button id="part2-btn">Part 2</button>
+            <button id="part3-btn">Part 3</button>
+        </div>
+
+        <!-- Part 1 Activities -->
+        <div id="part1-activity" class="activity-section active">
+            <p class="text-lg mb-6">
+                **Step 1:** Read these sentences carefully. They describe important events from **Part 1** of the book "Uglies."<br>
+                **Step 2:** Put the sentences in the correct order. Drag and drop them into the box on the right.<br>
+            </p>
+
+            <div class="drag-drop-container">
+                <div id="draggable-list-1" class="draggable-list">
+                    <div class="list-header">Sentences to Order</div>
+                    <div class="draggable-item" data-id="A">A. Tally feels lonely because her best friend, Peris, has become "pretty" and moved to New Pretty Town.</div>
+                    <div class="draggable-item" data-id="B">B. Tally sneaks into New Pretty Town wearing a pig mask to find Peris.</div>
+                    <div class="draggable-item" data-id="C">C. She finds Peris, but he looks very different and their special scar, a sign of their friendship, is gone.</div>
+                    <div class="draggable-item" data-id="D">D. Tally escapes from New Pretty Town by setting off a fire alarm and jumping from a roof with a bungee jacket.</div>
+                    <div class="draggable-item" data-id="E">E. In the wild area outside the city, Tally meets another "ugly" girl named Shay, and they become good friends.</div>
+                    <div class="draggable-item" data-id="F">F. Shay tells Tally about a secret place called "The Smoke" where people choose to stay "ugly" and live freely.</div>
+                    <div class="draggable-item" data-id="G">G. Tally is taken by Dr. Cable from "Special Circumstances" and is told she must go to The Smoke as a spy.</div>
+                    <div class="draggable-item" data-id="H">H. Tally agrees to become a spy and is given a necklace with a tracking device to help Special Circumstances find The Smoke.</div>
+                </div>
+                <div id="droppable-list-1" class="droppable-list">
+                    <div class="list-header">Drag Sentences Here to Order Them</div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="checkOrderBtn-1">Check Order</button>
+                <button id="resetBtn-1">Reset</button>
+            </div>
+            <div id="feedbackOrder-1"></div>
+
+            <div class="details-activity-container">
+                <div>
+                    <h2>Step 3: Identify Details</h2>
+                    <p class="text-lg mb-4">
+                        For the event below, drag and drop the details into the correct boxes to show if they are <strong>key details</strong> or <strong>least important details</strong>.
+                    </p>
+                    <label for="eventSelect-1" class="font-semibold text-gray-700">Choose an Event:</label>
+                    <select id="eventSelect-1" class="p-2 border rounded-md my-4">
+                        <option value="peris">Tally visits Peris in New Pretty Town</option>
+                        <option value="spy">Tally's first meeting with Dr. Cable</option>
+                    </select>
+                    <div id="details-draggable-list-1" class="details-list-box">
+                        <div class="list-header">Details</div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div id="key-details-list-1" class="details-list-box">
+                        <div class="list-header">Key Details</div>
+                    </div>
+                    <div id="unimportant-details-list-1" class="details-list-box">
+                        <div class="list-header">Least Important Details</div>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="button-group">
+                <button id="checkDetailsBtn-1">Check Details</button>
+            </div>
+            <div id="feedbackDetails-1"></div>
+
+            <div class="summary-box">
+                <h2>Step 4: Write Your Summary</h2>
+                <p class="text-lg mb-4">
+                    Now, choose the 3 or 4 most important sentences from the correct order to create a short summary.
+                    Type the letters of those sentences into the box below.
+                </p>
+                <textarea id="summaryInput-1" placeholder="e.g., A, C, G"></textarea>
+                <div class="button-group">
+                    <button id="summaryBtn-1">Get Summary Feedback</button>
+                </div>
+                <div id="feedbackSummary-1"></div>
+            </div>
+        </div>
+
+        <!-- Part 2 Activities -->
+        <div id="part2-activity" class="activity-section">
+            <p class="text-lg mb-6">
+                **Step 1:** Read these sentences carefully. They describe important events from **Part 2** of the book "Uglies."<br>
+                **Step 2:** Put the sentences in the correct order. Drag and drop them into the box on the right.<br>
+            </p>
+            <div class="drag-drop-container">
+                <div id="draggable-list-2" class="draggable-list">
+                    <div class="list-header">Sentences to Order</div>
+                    <div class="draggable-item" data-id="A">A. Tally travels alone through the wilderness, facing challenges like a firestorm and a dangerous gorge.</div>
+                    <div class="draggable-item" data-id="B">B. She meets David, who lives in the Smoke and helps guide her.</div>
+                    <div class="draggable-item" data-id="C">C. David introduces Tally to his parents, Az and Maddy, who reveal the terrible secret of the pretty operation.</div>
+                    <div class="draggable-item" data-id="D">D. Tally learns that the operation causes brain lesions, making people docile and easy to manage.</div>
+                    <div class="draggable-item" data-id="E">E. Realizing the truth, Tally decides to destroy the locket and stay in the Smoke with David.</div>
+                    <div class="draggable-item" data-id="F">F. Tally throws her locket into a fire, but this action accidentally sends a signal to Special Circumstances.</div>
+                    <div class="draggable-item" data-id="G">G. Special Circumstances invades the Smoke, capturing its residents and burning the settlement to the ground.</div>
+                </div>
+                <div id="droppable-list-2" class="droppable-list">
+                    <div class="list-header">Drag Sentences Here to Order Them</div>
+                </div>
+            </div>
+            <div class="button-group">
+                <button id="checkOrderBtn-2">Check Order</button>
+                <button id="resetBtn-2">Reset</button>
+            </div>
+            <div id="feedbackOrder-2"></div>
+
+            <div class="details-activity-container">
+                <div>
+                    <h2>Step 3: Identify Details</h2>
+                    <p class="text-lg mb-4">
+                        For the event below, drag and drop the details into the correct boxes to show if they are <strong>key details</strong> or <strong>least important details</strong>.
+                    </p>
+                    <label for="eventSelect-2" class="font-semibold text-gray-700">Choose an Event:</label>
+                    <select id="eventSelect-2" class="p-2 border rounded-md my-4">
+                        <option value="journey">Tally's journey to the Smoke</option>
+                        <option value="lesions">The revelation about the brain lesions</option>
+                    </select>
+                    <div id="details-draggable-list-2" class="details-list-box">
+                        <div class="list-header">Details</div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div id="key-details-list-2" class="details-list-box">
+                        <div class="list-header">Key Details</div>
+                    </div>
+                    <div id="unimportant-details-list-2" class="details-list-box">
+                        <div class="list-header">Least Important Details</div>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="button-group">
+                <button id="checkDetailsBtn-2">Check Details</button>
+            </div>
+            <div id="feedbackDetails-2"></div>
+
+            <div class="summary-box">
+                <h2>Step 4: Write Your Summary</h2>
+                <p class="text-lg mb-4">
+                    Now, choose the 3 or 4 most important sentences from the correct order to create a short summary.
+                    Type the letters of those sentences into the box below.
+                </p>
+                <textarea id="summaryInput-2" placeholder="e.g., A, C, G"></textarea>
+                <div class="button-group">
+                    <button id="summaryBtn-2">Get Summary Feedback</button>
+                </div>
+                <div id="feedbackSummary-2"></div>
+            </div>
+        </div>
+
+        <!-- Part 3 Activities -->
+        <div id="part3-activity" class="activity-section">
+            <p class="text-lg mb-6">
+                **Step 1:** Read these sentences carefully. They describe important events from **Part 3** of the book "Uglies."<br>
+                **Step 2:** Put the sentences in the correct order. Drag and drop them into the box on the right.<br>
+            </p>
+            <div class="drag-drop-container">
+                <div id="draggable-list-3" class="draggable-list">
+                    <div class="list-header">Sentences to Order</div>
+                    <div class="draggable-item" data-id="A">A. After the invasion, Tally escapes and reunites with David in a cave.</div>
+                    <div class="draggable-item" data-id="B">B. Tally and David return to the city and plan a rescue mission, getting help from other uglies.</div>
+                    <div class="draggable-item" data-id="C">C. They break into Special Circumstances Headquarters and find Shay, who has been forced to become pretty.</div>
+                    <div class="draggable-item" data-id="D">D. David's father, Az, is found to have been killed during the invasion.</div>
+                    <div class="draggable-item" data-id="E">E. Maddy, David's mother, reveals she has found a cure for the brain lesions.</div>
+                    <div class="draggable-item" data-id="F">F. Tally confesses her role as a spy to David and explains how she accidentally caused the invasion.</div>
+                    <div class="draggable-item" data-id="G">G. Maddy refuses to give Shay the experimental cure against her will.</div>
+                    <div class="draggable-item" data-id="H">H. To save Shay, Tally decides to get the pretty operation herself to become a willing test subject for the cure.</div>
+                </div>
+                <div id="droppable-list-3" class="droppable-list">
+                    <div class="list-header">Drag Sentences Here to Order Them</div>
+                </div>
+            </div>
+            <div class="button-group">
+                <button id="checkOrderBtn-3">Check Order</button>
+                <button id="resetBtn-3">Reset</button>
+            </div>
+            <div id="feedbackOrder-3"></div>
+
+            <div class="details-activity-container">
+                <div>
+                    <h2>Step 3: Identify Details</h2>
+                    <p class="text-lg mb-4">
+                        For the event below, drag and drop the details into the correct boxes to show if they are <strong>key details</strong> or <strong>least important details</strong>.
+                    </p>
+                    <label for="eventSelect-3" class="font-semibold text-gray-700">Choose an Event:</label>
+                    <select id="eventSelect-3" class="p-2 border rounded-md my-4">
+                        <option value="rescue">The rescue mission into Special Circumstances</option>
+                        <option value="confession">Tally's decision and confession</option>
+                    </select>
+                    <div id="details-draggable-list-3" class="details-list-box">
+                        <div class="list-header">Details</div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div id="key-details-list-3" class="details-list-box">
+                        <div class="list-header">Key Details</div>
+                    </div>
+                    <div id="unimportant-details-list-3" class="details-list-box">
+                        <div class="list-header">Least Important Details</div>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="button-group">
+                <button id="checkDetailsBtn-3">Check Details</button>
+            </div>
+            <div id="feedbackDetails-3"></div>
+
+            <div class="summary-box">
+                <h2>Step 4: Write Your Summary</h2>
+                <p class="text-lg mb-4">
+                    Now, choose the 3 or 4 most important sentences from the correct order to create a short summary.
+                    Type the letters of those sentences into the box below.
+                </p>
+                <textarea id="summaryInput-3" placeholder="e.g., A, C, G"></textarea>
+                <div class="button-group">
+                    <button id="summaryBtn-3">Get Summary Feedback</button>
+                </div>
+                <div id="feedbackSummary-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const part1Btn = document.getElementById('part1-btn');
+            const part2Btn = document.getElementById('part2-btn');
+            const part3Btn = document.getElementById('part3-btn');
+            
+            const data = {
+                part1: {
+                    order: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+                    sentences: [
+                        { letter: 'A', text: 'Tally feels lonely because her best friend, Peris, has become "pretty" and moved to New Pretty Town.' },
+                        { letter: 'B', text: 'Tally sneaks into New Pretty Town wearing a pig mask to find Peris.' },
+                        { letter: 'C', text: 'She finds Peris, but he looks very different and their special scar, a sign of their friendship, is gone.' },
+                        { letter: 'D', text: 'Tally escapes from New Pretty Town by setting off a fire alarm and jumping from a roof with a bungee jacket.' },
+                        { letter: 'E', text: 'In the wild area outside the city, Tally meets another "ugly" girl named Shay, and they become good friends.' },
+                        { letter: 'F', text: 'Shay tells Tally about a secret place called "The Smoke" where people choose to stay "ugly" and live freely.' },
+                        { letter: 'G', text: 'Tally is taken by Dr. Cable from "Special Circumstances" and is told she must go to The Smoke as a spy.' },
+                        { letter: 'H', text: 'Tally agrees to become a spy and is given a necklace with a tracking device to help Special Circumstances find The Smoke.' },
+                    ],
+                    summary: ['A', 'C', 'F', 'G'],
+                    events: {
+                        peris: {
+                            details: [
+                                { id: 'peris-1', text: 'Tally feels lonely after her best friend Peris becomes "pretty".', type: 'key', explanation: 'This is the main motivation for Tally\'s journey in Part 1 and sets up the central conflict of her character.' },
+                                { id: 'peris-2', text: 'Peris is happy to see Tally, but is worried about her getting into trouble.', type: 'key', explanation: 'This shows the emotional distance created by the operation and Tally\'s fear of losing her friend.' },
+                                { id: 'peris-3', text: 'Peris and Tally had made a scar on their palms as a sign of their friendship.', type: 'key', explanation: 'The disappearance of Peris\'s scar symbolizes the loss of their bond and the permanent change caused by the operation.' },
+                                { id: 'peris-4', text: 'Tally wears a pig mask to disguise herself at a party in New Pretty Town.', type: 'unimportant', explanation: 'The pig mask is a visual detail that shows Tally\'s cleverness but is not a central plot point. The important action is that she sneaks in, not what she wears.' },
+                                { id: 'peris-5', text: 'Peris is now wearing a black suit with long coattails.', type: 'unimportant', explanation: 'This describes Peris\'s new clothing, which is a minor detail compared to the change in his personality and the loss of their friendship scar.' },
+                                { id: 'peris-6', text: 'The bungee jacket Tally uses to escape is a spare from a rack.', type: 'unimportant', explanation: 'The bungee jump is important, but the fact that it was a spare from a rack is a minor detail about her method of escape.' }
+                            ],
+                            key: ['peris-1', 'peris-2', 'peris-3'],
+                            unimportant: ['peris-4', 'peris-5', 'peris-6']
+                        },
+                        spy: {
+                            details: [
+                                { id: 'spy-1', text: 'Tally is taken by a cruel pretty named Dr. Cable of Special Circumstances.', type: 'key', explanation: 'This is the central event of this part of the story. Dr. Cable and Special Circumstances introduce the main conflict and driving force for the rest of the novel.' },
+                                { id: 'spy-2', text: 'Dr. Cable threatens Tally, saying she will be "ugly for life" if she doesn\'t help.', type: 'key', explanation: 'This threat is the direct reason Tally agrees to become a spy, making it a critical detail for her motivation.' },
+                                { id: 'spy-3', text: 'Dr. Cable shows Tally a heart-shaped locket with a tracking device.', type: 'key', explanation: 'The locket is the central piece of technology that sets the spy mission in motion and becomes a major plot point later in the story.' },
+                                { id: 'spy-4', text: 'The Special Circumstances building is squat and painted a puke-yellow-brown color.', type: 'unimportant', explanation: 'The building\'s color is a descriptive detail that adds to the atmosphere but is not a key plot point.' },
+                                { id: 'spy-5', text: 'The man who drives Tally to the building is aggressive and impatient.', type: 'unimportant', explanation: 'This detail describes the driver\'s personality, which is not essential to understanding the main event. Dr. Cable\'s character is more important.' },
+                                { id: 'spy-6', text: 'The security guards are taller than pretty standard.', type: 'unimportant', explanation: 'This is a physical description of the guards, which is a minor detail. The important point is that they are "Specials" working for Dr. Cable.' }
+                            ],
+                            key: ['spy-1', 'spy-2', 'spy-3'],
+                            unimportant: ['spy-4', 'spy-5', 'spy-6']
+                        }
+                    }
+                },
+                part2: {
+                    order: ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
+                    sentences: [
+                        { letter: 'A', text: 'Tally travels alone through the wilderness, facing challenges like a firestorm and a dangerous gorge.' },
+                        { letter: 'B', text: 'She meets David, who lives in the Smoke and helps guide her.' },
+                        { letter: 'C', text: 'David introduces Tally to his parents, Az and Maddy, who reveal the terrible secret of the pretty operation.' },
+                        { letter: 'D', text: 'Tally learns that the operation causes brain lesions, making people docile and easy to manage.' },
+                        { letter: 'E', text: 'Realizing the truth, Tally decides to destroy the locket and stay in the Smoke with David.' },
+                        { letter: 'F', text: 'Tally throws her locket into a fire, but this action accidentally sends a signal to Special Circumstances.' },
+                        { letter: 'G', text: 'Special Circumstances invades the Smoke, capturing its residents and burning the settlement to the ground.' },
+                    ],
+                    summary: ['A', 'C', 'D', 'G'],
+                    events: {
+                        journey: {
+                            details: [
+                                { id: 'journey-1', text: 'Tally faces dangers like a firestorm and a gorge, but uses her wits to survive.', type: 'key', explanation: 'Tally\'s survival against these threats shows her growth and resourcefulness, which is a major part of her character arc.' },
+                                { id: 'journey-2', text: 'The "long and flat" roller coaster is actually an old railroad track.', type: 'key', explanation: 'This detail is a crucial part of Shay\'s cryptic note and a major landmark that guides Tally\'s journey. Without this clue, she wouldn\'t be able to find the Smoke.' },
+                                { id: 'journey-3', text: 'She runs into rangers who fly a helicopter-like machine and are burning a monoculture of white flowers.', type: 'key', explanation: 'This event is a turning point where Tally learns about the hidden dangers of the natural world and the city\'s efforts to control it. The rangers provide a crucial link to the outside world.' },
+                                { id: 'journey-4', text: 'The only food Tally has is dehydrated SpagBol.', type: 'unimportant', explanation: 'While her food is mentioned, the specific type of food isn\'t a key event. Her hunger and resourcefulness are more important than the exact name of the food.' },
+                                { id: 'journey-5', text: 'She gets a sunburn because she forgets to apply a sunblock patch.', type: 'unimportant', explanation: 'This is a small personal detail that shows the difficulties of being in the wild, but it does not change the main plot of the story.' },
+                                { id: 'journey-6', text: 'The wild is described as both dangerous and beautiful.', type: 'unimportant', explanation: 'This is a general description of the wild\'s atmosphere. While it sets the mood, it is not a specific event that moves the story forward.' }
+                            ],
+                            key: ['journey-1', 'journey-2', 'journey-3'],
+                            unimportant: ['journey-4', 'journey-5', 'journey-6']
+                        },
+                        lesions: {
+                            details: [
+                                { id: 'lesions-1', text: 'Tally meets David’s parents, Maddy and Az, who were once cosmetic surgeons.', type: 'key', explanation: 'Maddy and Az are central to the revelation because they are experts who discovered the truth about the operation. Their past jobs make their discovery believable and important.' },
+                                { id: 'lesions-2', text: 'They reveal that the pretty operation causes brain lesions that make people docile.', type: 'key', explanation: 'This is the most important detail of the entire event. It reveals the true, dark purpose of the pretty operation and changes Tally\'s view of her society forever.' },
+                                { id: 'lesions-3', text: 'Only people in high-risk jobs like rangers do not have the lesions.', type: 'key', explanation: 'This detail explains how the city controls its population and who is exempt from the effects. It shows that the brain lesions are a tool of social control, not an accident.' },
+                                { id: 'lesions-4', text: 'Maddy and Az escaped the city after their research was confiscated.', type: 'unimportant', explanation: 'While this detail explains how they came to live in the Smoke, it is less important than their core discovery about the lesions themselves.' },
+                                { id: 'lesions-5', text: 'Tally is surprised that David and his father look alike.', type: 'unimportant', explanation: 'This is a small personal reaction that highlights Tally\'s city-bred perspective, but it is not a key plot point. The main detail is what she learns about the operation, not her reaction to David’s family.' },
+                                { id: 'lesions-6', text: 'The lesions are located on the top left side of the brain.', type: 'unimportant', explanation: 'This is a specific scientific detail that is not essential for understanding the main plot. The fact that the lesions exist is more important than their exact location.' }
+                            ],
+                            key: ['lesions-1', 'lesions-2', 'lesions-3'],
+                            unimportant: ['lesions-4', 'lesions-5', 'lesions-6']
+                        }
+                    }
+                },
+                part3: {
+                    order: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+                    sentences: [
+                        { letter: 'A', text: 'After the invasion, Tally escapes and reunites with David in a cave.' },
+                        { letter: 'B', text: 'Tally and David return to the city and plan a rescue mission, getting help from other uglies.' },
+                        { letter: 'C', text: 'They break into Special Circumstances Headquarters and find Shay, who has been forced to become pretty.' },
+                        { letter: 'D', text: 'David\'s father, Az, is found to have been killed during the invasion.' },
+                        { letter: 'E', text: 'Maddy, David\'s mother, reveals she has found a cure for the brain lesions.' },
+                        { letter: 'F', text: 'Tally confesses her role as a spy to David and explains how she accidentally caused the invasion.' },
+                        { letter: 'G', text: 'Maddy refuses to give Shay the experimental cure against her will.' },
+                        { letter: 'H', text: 'To save Shay, Tally decides to get the pretty operation herself to become a willing test subject for the cure.' },
+                    ],
+                    summary: ['A', 'C', 'E', 'H'],
+                    events: {
+                        rescue: {
+                            details: [
+                                { id: 'rescue-1', text: 'Tally and David break into Special Circumstances Headquarters using bungee jackets.', type: 'key', explanation: 'This action is the climax of the rescue mission. It shows Tally’s cunning and her and David’s teamwork to overcome a major obstacle.' },
+                                { id: 'rescue-2', text: 'They find Shay, but she is now a pretty and acts shallow, losing her rebellious spirit.', type: 'key', explanation: 'This is a crucial moment that shows the tragic and permanent effect of the pretty operation on a main character, Shay. It changes the goal of the mission from rescue to cure.' },
+                                { id: 'rescue-3', text: 'Az is dead, and Maddy has discovered a potential cure for the brain lesions from Dr. Cable’s tablet.', type: 'key', explanation: 'Az’s death shows the harsh reality and consequences of the invasion, while Maddy finding a cure provides hope for the future. Both details are central to the plot and characters\' motivations.' },
+                                { id: 'rescue-4', text: 'Tally gives the uglies with sparklers instructions on how to create a diversion in New Pretty Town.', type: 'unimportant', explanation: 'The details of the diversion are less important than the fact that a diversion was created. This is a supporting detail that shows Tally’s trickster nature but does not change the core outcome of the rescue mission.' },
+                                { id: 'rescue-5', text: 'Tally and David find a cache of survival gear hidden by Maddy and Az.', type: 'unimportant', explanation: 'This detail explains how they survived their journey, but it is not a key part of the rescue mission itself. The focus of this event is breaking into headquarters and finding their friends, not their survival gear.' },
+                                { id: 'rescue-6', text: 'Tally escapes Special Circumstances by lying to a Special about a "rapchuck."', type: 'unimportant', explanation: 'This is a small, clever detail of Tally’s escape, but it is a minor event. The key part of the rescue is the group’s final mission, not Tally’s personal escape from earlier in the day.' }
+                            ],
+                            key: ['rescue-1', 'rescue-2', 'rescue-3'],
+                            unimportant: ['rescue-4', 'rescue-5', 'rescue-6']
+                        },
+                        confession: {
+                            details: [
+                                { id: 'confession-1', text: 'Maddy has found a cure for the brain lesions, but will not force Shay to take it.', type: 'key', explanation: 'Maddy\'s refusal is the main conflict that drives Tally to make her final decision. It establishes the moral dilemma of the cure and respect for personal choice.' },
+                                { id: 'confession-2', text: 'Tally confesses to David that she was a spy and accidentally caused the invasion.', type: 'key', explanation: 'This confession is the emotional climax for Tally and David\'s relationship. It is the moment Tally takes full responsibility for her actions and reveals her true nature.' },
+                                { id: 'confession-3', text: 'Tally decides to get the pretty operation to become a willing test subject for the cure.', type: 'key', explanation: 'This is Tally’s final and most selfless decision. She chooses to sacrifice her identity to save her friend and prove that the cure works, showing her complete transformation.' },
+                                { id: 'confession-4', text: 'David is upset with Tally, but Maddy reveals she knew about Tally’s role all along.', type: 'unimportant', explanation: 'While David’s reaction is an important emotional moment, the key details are Tally’s actions and decisions. The fact that Maddy knew is a supporting detail that provides context.' },
+                                { id: 'confession-5', text: 'Tally writes a letter to herself giving consent for the experimental cure.', type: 'unimportant', explanation: 'This is a practical detail of Maddy\'s plan, but it is not the main point of Tally’s decision. The letter is a consequence of Tally\'s choice, not the choice itself.' },
+                                { id: 'confession-6', text: 'Shay is happy being pretty and does not believe she has been brain damaged.', type: 'unimportant', explanation: 'Shay’s condition is the reason for the event, but her happiness is a detail that supports the main conflict. The main details are Tally’s choices and actions in response to Shay’s state.' }
+                            ],
+                            key: ['confession-1', 'confession-2', 'confession-3'],
+                            unimportant: ['confession-4', 'confession-5', 'confession-6']
+                        }
+                    }
+                }
+            };
+            
+            let draggingItem = null;
+            let currentPart = 'part1';
+
+            // --- COMMON DRAG-AND-DROP LOGIC ---
+            function getDragAfterElement(container, y) {
+                const draggableElements = [...container.querySelectorAll('.draggable-item:not(.dragging), .details-item:not(.dragging)')];
+                return draggableElements.reduce((closest, child) => {
+                    const box = child.getBoundingClientRect();
+                    const offset = y - box.top - box.height / 2;
+                    if (offset < 0 && offset > closest.offset) {
+                        return { offset: offset, element: child };
+                    } else {
+                        return closest;
+                    }
+                }, { offset: Number.NEGATIVE_INFINITY }).element;
+            }
+
+            function handleDragOver(e) {
+                e.preventDefault();
+                e.currentTarget.classList.add('drag-over');
+                if (draggingItem) {
+                    const afterElement = getDragAfterElement(e.currentTarget, e.clientY);
+                    if (afterElement == null) {
+                        e.currentTarget.appendChild(draggingItem);
+                    } else {
+                        e.currentTarget.insertBefore(draggingItem, afterElement);
+                    }
+                }
+            }
+
+            function handleDragLeave(e) {
+                e.currentTarget.classList.remove('drag-over');
+            }
+
+            function handleDrop(e) {
+                e.preventDefault();
+                e.currentTarget.classList.remove('drag-over');
+                if (draggingItem) {
+                    e.currentTarget.appendChild(draggingItem);
+                    if (e.currentTarget.id === 'droppable-list-' + currentPart) {
+                        updateOrderNumbers(currentPart);
+                    }
+                }
+            }
+
+            // --- PART 1 SPECIFIC LOGIC ---
+            const droppableList1 = document.getElementById('droppable-list-1');
+            const checkOrderBtn1 = document.getElementById('checkOrderBtn-1');
+            const resetBtn1 = document.getElementById('resetBtn-1');
+            const eventSelect1 = document.getElementById('eventSelect-1');
+            const keyDetailsList1 = document.getElementById('key-details-list-1');
+            const unimportantDetailsList1 = document.getElementById('unimportant-details-list-1');
+            const checkDetailsBtn1 = document.getElementById('checkDetailsBtn-1');
+            const summaryBtn1 = document.getElementById('summaryBtn-1');
+
+            // --- PART 2 SPECIFIC LOGIC ---
+            const droppableList2 = document.getElementById('droppable-list-2');
+            const checkOrderBtn2 = document.getElementById('checkOrderBtn-2');
+            const resetBtn2 = document.getElementById('resetBtn-2');
+            const eventSelect2 = document.getElementById('eventSelect-2');
+            const keyDetailsList2 = document.getElementById('key-details-list-2');
+            const unimportantDetailsList2 = document.getElementById('unimportant-details-list-2');
+            const checkDetailsBtn2 = document.getElementById('checkDetailsBtn-2');
+            const summaryBtn2 = document.getElementById('summaryBtn-2');
+
+            // --- PART 3 SPECIFIC LOGIC ---
+            const droppableList3 = document.getElementById('droppable-list-3');
+            const checkOrderBtn3 = document.getElementById('checkOrderBtn-3');
+            const resetBtn3 = document = document.getElementById('resetBtn-3');
+            const eventSelect3 = document.getElementById('eventSelect-3');
+            const keyDetailsList3 = document.getElementById('key-details-list-3');
+            const unimportantDetailsList3 = document.getElementById('unimportant-details-list-3');
+            const checkDetailsBtn3 = document.getElementById('checkDetailsBtn-3');
+            const summaryBtn3 = document.getElementById('summaryBtn-3');
+
+            // --- INITIALIZATION AND NAVIGATION ---
+            function showPart(part) {
+                document.querySelectorAll('.activity-section').forEach(section => section.classList.remove('active'));
+                document.getElementById('part' + part + '-activity').classList.add('active');
+                document.querySelectorAll('.navigation-buttons button').forEach(btn => btn.classList.remove('active'));
+                document.getElementById('part' + part + '-btn').classList.add('active');
+                currentPart = 'part' + part;
+                initPart(part);
+            }
+
+            function initPart(part) {
+                const partData = data['part' + part];
+                const draggableList = document.getElementById('draggable-list-' + part);
+                const eventSelect = document.getElementById('eventSelect-' + part);
+                
+                draggableList.innerHTML = '<div class="list-header">Sentences to Order</div>';
+                partData.sentences.forEach(sentence => {
+                    const item = document.createElement('div');
+                    item.className = 'draggable-item';
+                    item.setAttribute('draggable', true);
+                    item.dataset.id = sentence.letter;
+                    item.textContent = `${sentence.letter}. ${sentence.text}`;
+                    draggableList.appendChild(item);
+                });
+
+                eventSelect.innerHTML = '';
+                for (const eventKey in partData.events) {
+                    const option = document.createElement('option');
+                    option.value = eventKey;
+                    option.textContent = partData.events[eventKey].details[0].text.split('.')[0] + '...';
+                    eventSelect.appendChild(option);
+                }
+                createDetailsItems(part);
+            }
+
+            // --- DRAG-AND-DROP & CHECKING LOGIC (Generalized) ---
+            function updateOrderNumbers(part) {
+                const droppableList = document.getElementById('droppable-list-' + part);
+                const items = droppableList.querySelectorAll('.draggable-item');
+                items.forEach((item, index) => {
+                    let orderNumberSpan = item.querySelector('.order-number');
+                    if (!orderNumberSpan) {
+                        orderNumberSpan = document.createElement('span');
+                        orderNumberSpan.className = 'order-number';
+                        item.prepend(orderNumberSpan);
+                    }
+                    orderNumberSpan.textContent = `${index + 1}. `;
+                });
+            }
+
+            function checkOrder(part) {
+                const partData = data['part' + part];
+                const droppableList = document.getElementById('droppable-list-' + part);
+                const feedbackOrder = document.getElementById('feedbackOrder-' + part);
+                const droppedItems = [...droppableList.querySelectorAll('.draggable-item')];
+                const studentOrder = droppedItems.map(item => item.dataset.id);
+                
+                let isCorrect = studentOrder.length === partData.order.length;
+                if (isCorrect) {
+                    for (let i = 0; i < partData.order.length; i++) {
+                        if (studentOrder[i] !== partData.order[i]) {
+                            isCorrect = false;
+                            break;
+                        }
+                    }
+                }
+
+                droppedItems.forEach((item, index) => {
+                    if (item.dataset.id === partData.order[index]) {
+                        item.classList.remove('incorrect');
+                        item.classList.add('correct');
+                    } else {
+                        item.classList.remove('correct');
+                        item.classList.add('incorrect');
+                    }
+                });
+
+                if (isCorrect) {
+                    feedbackOrder.textContent = 'Great job! The order is correct.';
+                    feedbackOrder.className = 'correct';
+                } else {
+                    feedbackOrder.textContent = 'Some sentences are not in the correct order. The incorrect ones are highlighted in red.';
+                    feedbackOrder.className = 'incorrect';
+                }
+                feedbackOrder.style.display = 'block';
+            }
+
+            function createDetailsItems(part) {
+                const eventSelect = document.getElementById('eventSelect-' + part);
+                const eventKey = eventSelect.value;
+                const partData = data['part' + part];
+                const eventDetails = partData.events[eventKey];
+
+                const detailsDraggableList = document.getElementById('details-draggable-list-' + part);
+                const keyDetailsList = document.getElementById('key-details-list-' + part);
+                const unimportantDetailsList = document.getElementById('unimportant-details-list-' + part);
+
+                detailsDraggableList.innerHTML = '<div class="list-header">Details</div>';
+                keyDetailsList.innerHTML = '<div class="list-header">Key Details</div>';
+                unimportantDetailsList.innerHTML = '<div class="list-header">Least Important Details</div>';
+
+                eventDetails.details.forEach(detail => {
+                    const item = document.createElement('div');
+                    item.className = 'details-item';
+                    item.setAttribute('draggable', true);
+                    item.dataset.id = detail.id;
+                    item.dataset.type = detail.type;
+                    item.textContent = detail.text;
+                    detailsDraggableList.appendChild(item);
+                });
+            }
+
+            function checkDetails(part) {
+                const eventSelect = document.getElementById('eventSelect-' + part);
+                const eventKey = eventSelect.value;
+                const partData = data['part' + part];
+                const eventDetails = partData.events[eventKey];
+
+                const keyDetailsList = document.getElementById('key-details-list-' + part);
+                const unimportantDetailsList = document.getElementById('unimportant-details-list-' + part);
+                const feedbackDetails = document.getElementById('feedbackDetails-' + part);
+
+                const droppedKeyItems = [...keyDetailsList.querySelectorAll('.details-item')];
+                const droppedUnimportantItems = [...unimportantDetailsList.querySelectorAll('.details-item')];
+                
+                const allDroppedItems = droppedKeyItems.concat(droppedUnimportantItems);
+                let allCorrect = allDroppedItems.length === eventDetails.details.length;
+
+                feedbackDetails.innerHTML = '';
+                let feedbackText = '';
+
+                droppedKeyItems.forEach(item => {
+                    const detail = eventDetails.details.find(d => d.id === item.dataset.id);
+                    const explanation = detail.explanation;
+                    if (eventDetails.key.includes(item.dataset.id)) {
+                        item.classList.remove('incorrect');
+                        item.classList.add('correct');
+                        feedbackText += `<strong>Correct:</strong> "${item.textContent}" is a key detail because ${explanation}<br><br>`;
+                    } else {
+                        item.classList.remove('correct');
+                        item.classList.add('incorrect');
+                        allCorrect = false;
+                        feedbackText += `<strong>Incorrect:</strong> "${item.textContent}" is not a key detail. It's a supporting detail that is less important than the main events.<br><br>`;
+                    }
+                });
+
+                droppedUnimportantItems.forEach(item => {
+                    const detail = eventDetails.details.find(d => d.id === item.dataset.id);
+                    const explanation = detail.explanation;
+                    if (eventDetails.unimportant.includes(item.dataset.id)) {
+                        item.classList.remove('incorrect');
+                        item.classList.add('correct');
+                        feedbackText += `<strong>Correct:</strong> "${item.textContent}" is a less important detail because ${explanation}<br><br>`;
+                    } else {
+                        item.classList.remove('correct');
+                        item.classList.add('incorrect');
+                        allCorrect = false;
+                        feedbackText += `<strong>Incorrect:</strong> "${item.textContent}" is not a less important detail. It is a key detail that moves the story forward.<br><br>`;
+                    }
+                });
+
+                if (allCorrect) {
+                    feedbackDetails.className = 'correct';
+                } else {
+                    feedbackDetails.className = 'incorrect';
+                }
+                feedbackDetails.innerHTML = feedbackText;
+                feedbackDetails.style.display = 'block';
+            }
+
+            async function getSummaryFeedback(part) {
+                const partData = data['part' + part];
+                const summaryInput = document.getElementById('summaryInput-' + part);
+                const feedbackSummary = document.getElementById('feedbackSummary-' + part);
+                const input = summaryInput.value.toUpperCase().split(',').map(s => s.trim());
+                
+                const droppableList = document.getElementById('droppable-list-' + part);
+                const droppedItems = [...droppableList.querySelectorAll('.draggable-item')];
+                const studentOrder = droppedItems.map(item => item.dataset.id);
+
+                if (studentOrder.length !== partData.order.length || JSON.stringify(studentOrder) !== JSON.stringify(partData.order)) {
+                    feedbackSummary.textContent = 'Your sentences are not in the correct order. Please fix Step 2 first.';
+                    feedbackSummary.className = 'incorrect';
+                    feedbackSummary.style.display = 'block';
+                    return;
+                }
+
+                if (input.length > 4 || input.length < 3) {
+                    feedbackSummary.textContent = 'A good summary should have 3 or 4 sentences. Please try again.';
+                    feedbackSummary.className = 'incorrect';
+                    feedbackSummary.style.display = 'block';
+                    return;
+                }
+
+                const summarySentences = input.map(letter => {
+                    const sentence = partData.sentences.find(s => s.letter === letter);
+                    return sentence ? sentence.text : null;
+                }).filter(Boolean).join(' ');
+
+                const prompt = `As a writing coach, please provide feedback on this summary of "Uglies" Part ${part}: "${summarySentences}". Evaluate if the sentences chosen are the most important details and if the summary is concise. The feedback should be encouraging and written at a B1+ level.`;
+                await callGeminiApi(prompt, feedbackSummary, summaryBtn);
+            }
+            
+            function resetPart(part) {
+                initPart(part);
+                document.getElementById('droppable-list-' + part).innerHTML = '<div class="list-header">Drag Sentences Here to Order Them</div>';
+                document.getElementById('feedbackOrder-' + part).style.display = 'none';
+                document.getElementById('feedbackDetails-' + part).style.display = 'none';
+                document.getElementById('feedbackSummary-' + part).style.display = 'none';
+                document.getElementById('summaryInput-' + part).value = '';
+            }
+
+            async function callGeminiApi(prompt, outputElement, buttonElement) {
+                outputElement.className = 'ai-output loading';
+                outputElement.textContent = '';
+                buttonElement.disabled = true;
+
+                const apiKey = "AIzaSyAuFtUiTGRQPMPlOXfcLr_tO--VQwLZwZE";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                let retryCount = 0;
+                const maxRetries = 3;
+                let delay = 1000; 
+
+                while (retryCount < maxRetries) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                        });
+
+                        if (!response.ok) {
+                            if (response.status === 429 && retryCount < maxRetries - 1) {
+                                await new Promise(res => setTimeout(res, delay));
+                                delay *= 2;
+                                retryCount++;
+                                continue;
+                            } else {
+                                throw new Error(`API error: ${response.status} ${response.statusText}`);
+                            }
+                        }
+
+                        const result = await response.json();
+                        if (result.candidates && result.candidates.length > 0 &&
+                            result.candidates[0].content && result.candidates[0].content.parts &&
+                            result.candidates[0].content.parts.length > 0) {
+                            const text = result.candidates[0].content.parts[0].text;
+                            outputElement.className = 'ai-output';
+                            outputElement.textContent = text;
+                        } else {
+                            throw new Error('Unexpected API response structure or missing content.');
+                        }
+                        break; 
+                    } catch (error) {
+                        console.error("Error fetching AI response:", error);
+                        outputElement.className = 'ai-output error';
+                        outputElement.textContent = `Failed to get response. Please try again. (${error.message})`;
+                        break;
+                    }
+                }
+                buttonElement.disabled = false;
+            }
+
+            // --- EVENT LISTENERS ---
+            part1Btn.addEventListener('click', () => showPart(1));
+            part2Btn.addEventListener('click', () => showPart(2));
+            part3Btn.addEventListener('click', () => showPart(3));
+
+            document.addEventListener('dragstart', (e) => {
+                if (e.target.classList.contains('draggable-item') || e.target.classList.contains('details-item')) {
+                    draggingItem = e.target;
+                    e.target.classList.add('dragging');
+                    e.dataTransfer.setData('text/plain', e.target.dataset.id);
+                }
+            });
+            document.addEventListener('dragend', (e) => {
+                if (e.target.classList.contains('draggable-item') || e.target.classList.contains('details-item')) {
+                    e.target.classList.remove('dragging');
+                    draggingItem = null;
+                }
+            });
+            
+            droppableList1.addEventListener('dragover', handleDragOver);
+            droppableList1.addEventListener('dragleave', handleDragLeave);
+            droppableList1.addEventListener('drop', handleDrop);
+            checkOrderBtn1.addEventListener('click', () => checkOrder(1));
+            resetBtn1.addEventListener('click', () => resetPart(1));
+            eventSelect1.addEventListener('change', () => createDetailsItems(1));
+            keyDetailsList1.addEventListener('dragover', handleDragOver);
+            keyDetailsList1.addEventListener('dragleave', handleDragLeave);
+            keyDetailsList1.addEventListener('drop', handleDrop);
+            unimportantDetailsList1.addEventListener('dragover', handleDragOver);
+            unimportantDetailsList1.addEventListener('dragleave', handleDragLeave);
+            unimportantDetailsList1.addEventListener('drop', handleDrop);
+            checkDetailsBtn1.addEventListener('click', () => checkDetails(1));
+            summaryBtn1.addEventListener('click', () => getSummaryFeedback(1));
+
+            droppableList2.addEventListener('dragover', handleDragOver);
+            droppableList2.addEventListener('dragleave', handleDragLeave);
+            droppableList2.addEventListener('drop', handleDrop);
+            checkOrderBtn2.addEventListener('click', () => checkOrder(2));
+            resetBtn2.addEventListener('click', () => resetPart(2));
+            eventSelect2.addEventListener('change', () => createDetailsItems(2));
+            keyDetailsList2.addEventListener('dragover', handleDragOver);
+            keyDetailsList2.addEventListener('dragleave', handleDragLeave);
+            keyDetailsList2.addEventListener('drop', handleDrop);
+            unimportantDetailsList2.addEventListener('dragover', handleDragOver);
+            unimportantDetailsList2.addEventListener('dragleave', handleDragLeave);
+            unimportantDetailsList2.addEventListener('drop', handleDrop);
+            checkDetailsBtn2.addEventListener('click', () => checkDetails(2));
+            summaryBtn2.addEventListener('click', () => getSummaryFeedback(2));
+            
+            droppableList3.addEventListener('dragover', handleDragOver);
+            droppableList3.addEventListener('dragleave', handleDragLeave);
+            droppableList3.addEventListener('drop', handleDrop);
+            checkOrderBtn3.addEventListener('click', () => checkOrder(3));
+            resetBtn3.addEventListener('click', () => resetPart(3));
+            eventSelect3.addEventListener('change', () => createDetailsItems(3));
+            keyDetailsList3.addEventListener('dragover', handleDragOver);
+            keyDetailsList3.addEventListener('dragleave', handleDragLeave);
+            keyDetailsList3.addEventListener('drop', handleDrop);
+            unimportantDetailsList3.addEventListener('dragover', handleDragOver);
+            unimportantDetailsList3.addEventListener('dragleave', handleDragLeave);
+            unimportantDetailsList3.addEventListener('drop', handleDrop);
+            checkDetailsBtn3.addEventListener('click', () => checkDetails(3));
+            summaryBtn3.addEventListener('click', () => getSummaryFeedback(3));
+
+            showPart(1);
+        });
+    </script>
+</body>
+</html>
